@@ -1,0 +1,41 @@
+```python
+import time
+from random import randint
+
+def original_bubble_sort(arr):
+    n = len(arr)
+    for i in range(n):
+        for j in range(0, n - i - 1):
+            if arr[j] > arr[j + 1]:
+                arr[j], arr[j + 1] = arr[j + 1], arr[j]
+    return arr
+
+def optimized_bubble_sort(arr):
+    n = len(arr)
+    swapped = True
+    while swapped:
+        swapped = False
+        for i in range(n - 1):
+            if arr[i] > arr[i + 1]:
+                arr[i], arr[i + 1] = arr[i + 1], arr[i]
+                swapped = True
+    return arr
+
+def measure_execution_time(func, arr):
+    start = time.time()
+    func(arr)
+    end = time.time()
+    return end - start
+
+# Generate a large random list with 10,000 elements
+large_list = [randint(0, 10000) for _ in range(10000)]
+
+original_time = measure_execution_time(original_bubble_sort, large_list)
+optimized_time = measure_execution_time(optimized_bubble_sort, large_list)
+
+speed_up_factor = original_time / optimized_time
+
+print("Original bubble sort execution time:", original_time)
+print("Optimized bubble sort execution time:", optimized_time)
+print("Speed-up factor achieved by optimizations:", speed_up_factor)
+```

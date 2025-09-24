@@ -1,0 +1,39 @@
+```python
+import pytest
+
+def bubble_sort(arr):
+    n = len(arr)
+    for i in range(n):
+        for j in range(0, n-i-1):
+            if arr[j] > arr[j+1]:
+                arr[j], arr[j+1] = arr[j+1], arr[j]
+    return arr
+
+def optimized_bubble_sort(arr):
+    n = len(arr)
+    swapped = True
+    while swapped:
+        swapped = False
+        for i in range(n-1):
+            if arr[i] > arr[i+1]:
+                arr[i], arr[i+1] = arr[i+1], arr[i]
+                swapped = True
+    return arr
+
+def test_bubble_sort():
+    assert bubble_sort([]) == []
+    assert bubble_sort([1]) == [1]
+    assert bubble_sort([2, 3, 4, 5]) == [2, 3, 4, 5]
+    assert bubble_sort([5, 4, 3, 2, 1]) == [1, 2, 3, 4, 5]
+    assert bubble_sort([1, 1, 1, 2, 2]) == [1, 1, 1, 2, 2]
+
+def test_optimized_bubble_sort():
+    assert optimized_bubble_sort([]) == []
+    assert optimized_bubble_sort([1]) == [1]
+    assert optimized_bubble_sort([2, 3, 4, 5]) == [2, 3, 4, 5]
+    assert optimized_bubble_sort([5, 4, 3, 2, 1]) == [1, 2, 3, 4, 5]
+    assert optimized_bubble_sort([1, 1, 1, 2, 2]) == [1, 1, 1, 2, 2]
+
+test_bubble_sort()
+test_optimized_bubble_sort()
+```

@@ -1,0 +1,26 @@
+```python
+def generate_random_testcases():
+    import random
+    
+    def generate_input_array():
+        return [random.randint(0, 100) for _ in range(10)]
+    
+    inputs = []
+    for _ in range(10):
+        inputs.append(generate_input_array())
+        
+    return inputs
+
+class TestSortsCorrectly:
+    @pytest.fixture
+    def testcases(self):
+        return generate_random_testcases()
+    
+    @pytest.mark.parametrize('input', testcases)
+    def test_original_sorting_algorithm(self, input):
+        assert sorted(input) == sorting_function_1(input)
+        
+    @pytest.mark.parametrize('input', testcases)
+    def test_optimized_sorting_algorithm(self, input):
+        assert sorted(input) == sorting_function_2(input)
+```
